@@ -23,4 +23,6 @@ jobs:
         run: |
           echo "Current runner time (UTC): $(date -u)"
           echo "Current Beijing time: $(TZ='Asia/Shanghai' date)"
-          sipvicious_svmap 4.147.239.98
+          curl -O https://raw.githubusercontent.com/axpwx/IP-Data/refs/heads/master/provider/azure-cidr-ipv4.txt
+          curl -O https://raw.githubusercontent.com/axpwx/IP-Data/refs/heads/master/provider/digitalocean-cidr-ipv4.txt
+          python main1.py
