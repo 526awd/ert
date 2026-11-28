@@ -1,10 +1,6 @@
 name: Daily Scheduled Task
 
 on:
-  schedule:
-    # cron 格式: 分 时 日 月 周
-    # UTC 22:00 等于 北京时间 (UTC+8) 06:00
-    - cron: '0 0 * * *'
   # 保留手动触发入口，方便调试与测试
   workflow_dispatch:
 
@@ -22,12 +18,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install requests
+          pip install sipvicious
       - name: Execute task
         run: |
           echo "Current runner time (UTC): $(date -u)"
           echo "Current Beijing time: $(TZ='Asia/Shanghai' date)"
-          # 在此处添加你的具体执行脚本或命令
-          python we.py
-          git config --global user.name "526awd"
-          git config --global user.email "62787078+526awd@users.noreply.github.com"
-          git commit --allow-empty -m "空白信息"
+          sipvicious_svmap 4.147.239.98
