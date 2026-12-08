@@ -1,0 +1,31 @@
+name: Mirror SourceForge File
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'SourceForge master.dl 直链'
+        required: true
+      filename:
+        description: '保存的文件名（含后缀）'
+        required: true
+        default: 'target_file.bin'
+
+jobs:
+  fetch-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download from SourceForge
+        run: |
+          wget -c -U "Mozilla/5.0" "${{ github.event.inputs.url }}" -O "${{ github.event.inputs.filename }}"
+          ls -lh "${{ github.event.inputs.filename }}"
+
+      - name: Upload to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="mirror-$(date +%Y%m%d-%H%M%S)"
+          gh release create "$TAG" "${{ github.event.inputs.filename }}" \
+            --repo "${{ github.repository }}" \
+            --title "$TAG" \
+            --notes "Temporary mirror"
